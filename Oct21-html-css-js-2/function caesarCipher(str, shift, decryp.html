@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Шифр Цезаря</title>
+  </head>
+  <body>
+    <h2>Шифр Цезаря (JS)</h2>
+    <label>Текст: </label><br />
+    <input id="text" style="width: 300px;" /><br /><br />
+
+    <label>Сдвиг (число): </label>
+    <input id="shift" type="number" value="3" /><br /><br />
+
+    <button onclick="encrypt()">Зашифровать</button>
+    <button onclick="decrypt()">Расшифровать</button><br /><br />
+
+    <label>Результат: </label><br />
+    <input id="result" style="width: 300px; color: #006600; font-weight: bold;" readonly />
+
+    <script>
+      function caesarCipher(str, shift, decrypt = false) {
+        shift = shift % 26;
+        if (shift < 0) shift += 26;
+        if (decrypt) shift = -shift;
+
+        let result = '';
+        for (let i = 0; i < str.length; i++) {
+          const char = str[i];
+          const code = char.charCodeAt(0);
+
+          if (code >= 65 && code <= 90) {
+            result += String.fromCharCode(((code - 65 + shift) % 26) + 65);
+          } else if (code >= 97 && code <= 122) {
+            result += String.fromCharCode(((code - 97 + shift) % 26) + 97);
+          } else {
+            result += char;
+          }
+        }
+        return result;
+      }
+
+      function encrypt() {
+        const text = document.getElementById('text').value;
+        const shift = parseInt(document.getElementById('shift').value) || 3;
+        document.getElementById('result').value = caesarCipher(text, shift, false);
+      }
+
+      function decrypt() {
+        const text = document.getElementById('text').value;
+        const shift = parseInt(document.getElementById('shift').value) || 3;
+        document.getElementById('result').value = caesarCipher(text, shift, true);
+      }
+    </script>
+  </body>
+</html>
