@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: #fff;
+    font-family: Ubuntu, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Корпус калькулятора */
+.calculator {
+    width: 100%;
+    max-width: 387px;
+    padding: 16px 17px 21px;
+    background: #323232;
+    border: 1px solid #000;
+    border-radius: 9px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.logo {
+    color: #ccc;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #e53935;
+}
+
+.solar {
+    width: 35px;
+    height: 18px;
+    background: #000;
+    border-radius: 9px;
+}
+
+/* Дисплей */
+.output {
+    display: block;
+    height: 82px;
+    padding: 0 9px;
+    margin-bottom: 41px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    text-align: right;
+    line-height: 82px;
+    font-size: 52px;
+    font-weight: 700;
+    color: #eee;
+    background: #1c1c1c;
+    border-radius: 9px;
+}
+
+.output.long {
+    font-size: 30px;
+}
+
+/* Сетка кнопок: 5 равных колонок */
+.contain {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 63px;
+    gap: 7px;
+    padding: 0 4px;
+}
+
+.contain input {
+    min-width: 0;
+    font: inherit;
+    font-size: 23px;
+    color: #fff;
+    background: linear-gradient(110deg, #2a2a2a 30%, #3b3b3b);
+    border: 1px solid #000;
+    border-radius: 9px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.contain input:hover {
+    filter: brightness(1.25);
+}
+
+.contain input:active {
+    transform: scale(0.95);
+}
+
+/* Кнопки + и = занимают две строки */
+.contain .tall {
+    grid-row: span 2;
+}
+
+/* Кнопка 0 занимает две колонки */
+.contain .wide {
+    grid-column: span 2;
+}
